@@ -1,90 +1,116 @@
-# Competitive Research — python-reading
+# Competitive Research: `python-reading`
 
 ## Executive Summary
 
-`python-reading` occupies a focused niche for developers and teams who prefer deterministic, lightweight, locally runnable heritage tooling over heavyweight hosted platforms or fragile ad-hoc scripts. This document synthesizes primary ecosystem references, compares `python-reading` across key engineering dimensions, and outlines when alternative tools are the better fit.
+Curated Python learning and reading resources span **living community directories** (`vinta/awesome-python`, `krzjoa/awesome-python-data-science`), **interactive roadmaps** (`roadmap.sh/python`, `ErdemOzgen/Python-developer-roadmap`), **structured engineering atlases** (`skupriienko/python-atlas`), and **commercial/editorial tutorial platforms** (**Real Python**, **Full Stack Python**). `python-reading` serves a distinct archival niche: a **compact, offline-queryable, semicolon-delimited CSV of 2,769 curated Medium Python articles** (`Title`, `Author`, `URL`) validated by `tests/test_dataset.py`.
 
-## Key Research Findings
+## Key Research Findings (Cited)
 
-1. **Zero-Toolchain & Fast Local Execution (`astral-sh/uv`, `astral-sh/ruff`):** Modern Python ecosystems strongly favor fast, self-contained local tools with reproducible environments and minimal setup friction — https://github.com/astral-sh/uv and https://github.com/astral-sh/ruff.
-2. **Typed Interfaces & Schema Validation (`pydantic`, `PyO3`):** Separating strict validation boundaries from core logic eliminates silent data drift across Python and compiled Rust cores — https://github.com/PyO3/pyo3 and https://github.com/pydantic/pydantic-core.
-3. **Standardized Tool Protocols (`MCP`):** Exposing deterministic capabilities over stdio JSON-RPC 2.0 via the official Model Context Protocol SDK simplifies integration with AI coding agents — https://github.com/modelcontextprotocol/python-sdk and https://gofastmcp.com/.
-4. **Orchestration vs. Verification (`LangGraph`, `CrewAI`, `AutoGen`):** Large multi-agent frameworks excel at runtime state management and role routing, while specialized libraries remain preferable for deterministic pre-flight verification and static analysis — https://github.com/langchain-ai/langgraph, https://github.com/crewAIInc/crewAI, and https://github.com/microsoft/autogen.
-5. **Hybrid Lexical + Structural Retrieval & Plugin Isolation (`pluggy`):** Combining exact lexical matching or deterministic rules with clean plugin entry points preserves maintainability without bloating core runtimes — https://github.com/pytest-dev/pluggy and https://github.com/ray-project/ray.
+1. **`vinta/awesome-python` is the definitive community-curated Python library directory.** Continuously maintained on GitHub, it maps "I want to do X in Python" to active frameworks and libraries across web, data science, AI, async, and testing ([vinta/awesome-python](https://github.com/vinta/awesome-python)).
+2. **Real Python & Full Stack Python anchor editorial learning paths.** Real Python delivers deep practical tutorials; Full Stack Python explains every layer of Python web deployment and operations ([fullstackpython](https://github.com/fullstackpython), [realpython.com](https://realpython.com/)).
+3. **`roadmap.sh/python` provides structured visual skill progression.** Complements link lists by ordering syntax, data structures, frameworks, databases, and deployment sequentially ([roadmap.sh/python](https://roadmap.sh/python), [ErdemOzgen/Python-developer-roadmap](https://github.com/ErdemOzgen/Python-developer-roadmap)).
+4. **Specialized awesome lists narrow focus for data science and design patterns.** `krzjoa/awesome-python-data-science` curates ML/MLOps libraries and `faif/python-patterns` demonstrates idiomatic design patterns ([awesome-python-data-science](https://github.com/krzjoa/awesome-python-data-science), [faif/python-patterns](https://github.com/faif/python-patterns)).
+5. **Link rot is the primary failure mode of static curated reading lists.** External blogs move, archive, or enter paywalls; modern maintainers pair automated checkers (`lychee` / `markdown-link-check`) with Internet Archive snapshots ([web.archive.org](https://web.archive.org/)).
+6. **Structured CSV catalogs enable programmatic filtering unavailable in plain Markdown.** Unlike flat README lists, `medium_python_articles.csv` supports instant `pandas` / `polars` queries over 2,769 rows offline.
 
 ## Competitor Profiles
 
-### 1. Ad-hoc Scripts & Manual Workflows
-- **Strengths:** Zero initial abstraction overhead for one-off tasks.
-- **Weaknesses:** Brittle parsing, no regression fixtures, poor reproducibility across machines, and no structured reporting.
+### 1. `vinta/awesome-python`
+- **Format:** Community-curated GitHub Markdown directory.
+- **Strengths:** Massive star count, active PR moderation, broad coverage of maintained Python libraries.
+- **Limitations:** Library-focused rather than a structured CSV of historical technical articles; requires parsing Markdown to query programmatically.
 
-### 2. Heavyweight Frameworks & Orchestrators (`LangGraph`, `CrewAI`, `Ray`)
-- **Strengths:** Rich ecosystem integrations, distributed scheduling, durable checkpointing, and hosted observability options.
-- **Weaknesses:** High dependency footprint, steep learning curve, and unnecessary runtime overhead for focused local tasks.
+### 2. Real Python & Full Stack Python
+- **Format:** Editorial tutorial platform (`realpython.com`) and open-source web-stack guide (`fullstackpython`).
+- **Strengths:** High editorial consistency, up-to-date tutorials, strong beginner-to-intermediate clarity.
+- **Limitations:** Real Python is largely paid/web-hosted; neither provides a single downloadable 2,769-row CSV snapshot for offline research.
 
-### 3. Hosted SaaS APIs & Cloud Platforms
-- **Strengths:** Managed infrastructure, automatic upstream updates, and enterprise SLAs.
-- **Weaknesses:** Network dependency, recurring cost, vendor lock-in, and data egress constraints for sensitive local inputs.
+### 3. `roadmap.sh/python`
+- **Format:** Interactive step-by-step web roadmap and GitHub repo.
+- **Strengths:** Clear learning sequence across backend, testing, packaging, and deployment topics.
+- **Limitations:** High-level topic nodes rather than thousands of indexed deep-dive articles.
 
-### 4. Standard Ecosystem Tooling (`uv`, `ruff`, `polars`, `pluggy`)
-- **Strengths:** Industry-standard performance, broad community maintenance, and clean CLI UX.
-- **Weaknesses:** General-purpose building blocks that do not replace domain-specific schemas, fixtures, or governance checks.
+### 4. `fastapi/full-stack-fastapi-template` & `faif/python-patterns`
+- **Format:** Executable boilerplate and idiomatic pattern repositories.
+- **Strengths:** Runnable code demonstrating real-world architecture and design patterns.
+- **Limitations:** Code templates rather than reading catalogs.
 
-## Multi-Dimensional Comparison Matrix
+## Competitive Comparison Matrix
 
-| Dimension | `python-reading` | Ad-hoc Scripts | Heavyweight Frameworks | Hosted SaaS APIs |
-| :--- | :---: | :---: | :---: | :---: |
-| Offline local execution | Yes | Partial | Partial | No |
-| Zero heavyweight runtime deps | Yes | Yes | No | N/A |
-| Reproducible fixture verification | Yes | Rarely | Yes (complex) | Vendor-managed |
-| Deterministic output | Yes | Unreliable | Config-dependent | Often opaque |
-| Setup time (< 5 min) | Yes | Yes | No | Account required |
-| Data privacy / zero egress | Yes | Yes | Yes | No |
-| Domain-specific focus | Yes | One-off | General-purpose | Variable |
+| Dimension | `python-reading` | `vinta/awesome-python` | Real Python | Full Stack Python | `roadmap.sh/python` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Offline Structured CSV** | **Yes (2,769 rows)** | No (Markdown) | No (web) | No (web/HTML) | No (web/JSON) |
+| **Programmatic Query (`pandas`/`polars`)** | **Native (`sep=";"`)** | Requires parser | No | No | No |
+| **Active Maintenance (2026)** | Static 2020 archive | **Active** | **Active** | Moderate | **Active** |
+| **Live Library Recommendations** | No | **Best-in-class** | Good | Web stack | Topic level |
+| **Deep Editorial Tutorials** | Links only | Links only | **Best-in-class** | **Strong** | External links |
+| **Link-Rot Exposure** | Higher (2020 URLs) | Low (CI-checked) | Low (hosted) | Moderate | Low |
+| **Zero-Egress Offline Filter** | **Yes** | Via clone | No | Via clone | Via clone |
+| **Cost** | Free | Free (OSS) | Freemium/Paid | Free (OSS) | Free |
 
-## When to Choose Competitors Instead
+## When Competitors Are Strictly Superior
 
-- Choose **hosted SaaS APIs** when you require managed SLAs, live upstream network feeds, or compliance certifications outside a local CI runner.
-- Choose **`LangGraph` / `Ray`** when orchestrating distributed multi-node workflows, durable checkpointed state, or GPU-scale compute.
-- Choose **`uv` / `ruff` / `polars`** for general Python packaging, linting, and high-throughput tabular DataFrame processing.
-- Choose **quick ad-hoc scripts** for one-time throwaway explorations that will never be rerun or shared with a team.
+- **Choose `vinta/awesome-python`** when you want actively maintained, community-vetted recommendations for modern Python libraries and frameworks.
+- **Choose Real Python** when you want rigorously edited, up-to-date tutorials covering modern Python 3.12+ features.
+- **Choose `roadmap.sh/python`** when planning a step-by-step learning path from beginner to backend/data engineer.
+- **Choose `krzjoa/awesome-python-data-science`** for actively curated ML/MLOps toolkits.
 
-## Recommendations for Maintainers
+## Verified Primary Sources
 
-1. Keep `README.md` quickstarts copy-pasteable and runnable offline in under 30 seconds.
-2. Pair legacy compatibility notes with pointers to modern 2026 ecosystem tools (`uv`, `ruff`, `polars`).
-3. Maintain fixture-based regression tests to catch upstream format or schema changes early.
+1. `vinta/awesome-python`: https://github.com/vinta/awesome-python
+2. `krzjoa/awesome-python-data-science`: https://github.com/krzjoa/awesome-python-data-science
+3. `faif/python-patterns`: https://github.com/faif/python-patterns
+4. `fullstackpython`: https://github.com/fullstackpython
+5. `roadmap.sh/python`: https://roadmap.sh/python
+6. `ErdemOzgen/Python-developer-roadmap`: https://github.com/ErdemOzgen/Python-developer-roadmap
+7. `fastapi/full-stack-fastapi-template`: https://github.com/fastapi/full-stack-fastapi-template
+8. Real Python: https://realpython.com/
+9. Internet Archive Wayback Machine (link-rot archival): https://web.archive.org/
 
-## Primary Sources
+## Evaluation & Adoption Rubric
 
-- `astral-sh/uv`: https://github.com/astral-sh/uv
-- `astral-sh/ruff`: https://github.com/astral-sh/ruff
-- `PyO3/pyo3`: https://github.com/PyO3/pyo3
-- `modelcontextprotocol/python-sdk`: https://github.com/modelcontextprotocol/python-sdk
-- `langchain-ai/langgraph`: https://github.com/langchain-ai/langgraph
-- `crewAIInc/crewAI`: https://github.com/crewAIInc/crewAI
-- `microsoft/autogen`: https://github.com/microsoft/autogen
-- `pytest-dev/pluggy`: https://github.com/pytest-dev/pluggy
-- `ray-project/ray`: https://github.com/ray-project/ray
-
-## Adoption & Migration Checklist
-
-1. Start with the offline quickstart fixture (`examples/`) to validate local compatibility before integrating into CI.
-2. Benchmark runtime and output size against your existing scripts on representative inputs.
-3. Keep fallback alternatives documented for edge cases outside the repository's scope (see `When NOT to Use`).
-4. Review open-source license terms (`LICENSE`) and third-party dependency policies prior to production adoption.
-
-## Summary Decision Guide
-
-| If Your Primary Need Is... | Recommended Option | Rationale |
+| Criterion | Question to Ask Before Using `python-reading` | Target Answer |
 | :--- | :--- | :--- |
-| Fast, deterministic local execution | This repository | Minimal deps, offline-first, reproducible fixtures |
-| Managed enterprise SLA & live feeds | Hosted SaaS API | Offloads uptime, compliance, and upstream updates |
-| Distributed multi-node orchestration | `LangGraph` / `Ray` | Built for checkpointing, scaling, and cluster scheduling |
-| One-off throwaway script | Plain Python stdlib | Lowest upfront complexity for non-recurring tasks |
+| **Offline Research** | Do you need a compact 2,769-row CSV of Python articles? | Yes — `medium_python_articles.csv` |
+| **Delimiter Awareness** | Will you pass `sep=";"` / `separator=";"`? | Yes — prevents comma-splitting |
+| **Live 2026 Tutorials** | Do you need current Python 3.13/3.14 articles? | No — use Real Python or `awesome-python` |
+| **Historical Analysis** | Are you studying 2020-era Python topic trends? | Yes — clean static snapshot |
 
-## Benchmark & Maintenance Notes
+## Recommended Workflow
+1. Clone `python-reading` and run `pytest tests/test_dataset.py` to verify all 2,769 entries.
+2. Query `medium_python_articles.csv` offline with `polars.read_csv(..., separator=";")` or `pandas.read_csv(..., sep=";")`.
+3. Cross-check modern library recommendations against `vinta/awesome-python` and `roadmap.sh/python`.
+4. Use Wayback Machine snapshots if any historical Medium URL returns 404.
 
-- Re-run competitive benchmarks whenever major upstream releases land in referenced ecosystems.
-- Verify external citation links periodically to keep primary sources accurate and live.
-- Compare both cold-start latency and dependency install size when evaluating alternatives.
+## Summary of Differentiators
+1. **2,769 preserved entries:** Structured `Title`, `Author`, `URL` catalog intact.
+2. **Semicolon-delimited UTF-8:** Safe against commas inside article titles.
+3. **Offline schema test:** `tests/test_dataset.py` verifies integrity with zero HTTP calls.
+4. **Modern consumption guide:** Shows `polars` / `pandas` / `uv` workflows.
+5. **Honest heritage framing:** Clearly notes static 2020-era archival scope.
+
+## Quick Selection Guide
+- **Offline 2,769-row Medium Python article CSV** -> `python-reading`
+- **Active library directory** -> `vinta/awesome-python`
+- **Deep modern tutorials** -> Real Python
+- **Step-by-step developer roadmap** -> `roadmap.sh/python`
+- **ML / MLOps curated tools** -> `krzjoa/awesome-python-data-science`
+
+## Open Questions for Ongoing Evaluation
+1. Periodically running `lychee` to record HTTP status stats in a separate non-destructive report.
+2. Generating Wayback Machine snapshot mappings for high-signal dead links.
+3. Tagging articles by broad topic (`pandas`, `asyncio`, `testing`, `ML`) in a companion index without mutating the original CSV.
+4. Keeping `tests/test_dataset.py` green across modern Python 3.12–3.14 runners.
+5. Preserving all original 2,769 rows unchanged as a reproducible archival baseline.
+
+## Adoption Checklist
+- [ ] Pass `sep=";"` (pandas) or `separator=";"` (polars) when reading `medium_python_articles.csv`.
+- [ ] Run `python examples/quickstart.py` to verify local querying.
+- [ ] Run `pytest tests/test_dataset.py` to confirm all 2,769 rows validate cleanly.
+- [ ] Pair with `vinta/awesome-python` for current 2026 package discovery.
+- [ ] Preserve `LICENSE.txt` when redistributing.
+
+## Key Operational Takeaways
+- Static reading catalogs remain valuable as historical corpora and offline indexes when formatted cleanly as CSV.
+- Always pair 2020-era article archives with actively maintained resources (`awesome-python`, Real Python) for modern tooling.
+- Offline schema tests prevent silent truncation or delimiter corruption during repository maintenance.

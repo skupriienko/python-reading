@@ -40,12 +40,12 @@ print(pandas_articles[["Title", "Author", "URL"]].head())
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md).
 
-| Dimension | `python-reading` | Ad-hoc Scripts | Heavyweight Platforms | Manual Workflow |
+| Dimension | `python-reading` | `vinta/awesome-python` | Real Python | `roadmap.sh/python` |
 | :--- | :---: | :---: | :---: | :---: |
-| Offline deterministic execution | Yes | Partial | No (cloud/JVM) | No |
-| Zero heavyweight runtime deps | Yes | Yes | No | N/A |
-| Structured verification / tests | Yes | Rarely | Complex setup | Error-prone |
-| Local CI / reproducible output | Yes | Unreliable | Vendor-locked | Manual |
+| Offline structured CSV (2,769 rows) | Yes (`sep=";"`) | No (Markdown) | No (web) | No (web) |
+| Active 2026 library recommendations | No (2020 archive) | Yes | Good | Topic level |
+| Programmatic query (`pandas`/`polars`) | Native | Needs parser | No | No |
+| Zero-egress offline filter | Yes | Via clone | No | Via clone |
 
 ## When NOT to Use
 
