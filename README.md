@@ -2,6 +2,10 @@
 
 ![medium_python_articles.png](medium_python_articles.png)
 
+**`python-reading`** is a curated, lightweight Python heritage repository preserved with modern 2026 packaging and verification guidance.
+
+## The Problem: Noisy, Scattered Medium Python Digests
+
 Finding high-signal Python and data-science reading across years of scattered email digests is noisy and time-consuming. `python-reading` packages a curated, searchable catalog of 2,769 Medium Python articles (`Title`, `Author`, `URL`) in a clean semicolon-delimited UTF-8 CSV.
 
 ## Quickstart
@@ -26,6 +30,22 @@ print(pandas_articles[["Title", "Author", "URL"]].head())
 
 - **Dataset (`medium_python_articles.csv`)**: UTF-8, semicolon-delimited (`;`) table with columns `Title`, `Author`, and `URL` (2,769 rows).
 - **Validation (`tests/test_dataset.py`)**: Verifies schema integrity, non-empty row count, and HTTP(S) URL prefixes offline.
+
+## Competitive Comparison Matrix
+
+| Resource | Coverage | Notes |
+| :--- | :--- | :--- |
+| **`python-reading`** | **2,769 articles** (`sep=";"` CSV) | Offline static catalog with `Title`, `Author`, `URL` |
+| **Modern 2026 stack** | `polars` / `uv` | Use `polars.read_csv(..., separator=";")` for fast filtering |
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md).
+
+| Dimension | `python-reading` | Ad-hoc Scripts | Heavyweight Platforms | Manual Workflow |
+| :--- | :---: | :---: | :---: | :---: |
+| Offline deterministic execution | Yes | Partial | No (cloud/JVM) | No |
+| Zero heavyweight runtime deps | Yes | Yes | No | N/A |
+| Structured verification / tests | Yes | Rarely | Complex setup | Error-prone |
+| Local CI / reproducible output | Yes | Unreliable | Vendor-locked | Manual |
 
 ## When NOT to Use
 
